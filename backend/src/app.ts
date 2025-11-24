@@ -7,6 +7,7 @@ import { errorHandler } from '@/shared/middlewares/errorHandler.midlleware';
 import { authRoutes } from '@features/auth/routes';
 import { NotFoundException } from '@shared/exceptions';
 import { projectRoutes } from './features/projects/routes';
+import { taskRoutes } from './features/tasks/routes/task.routes';
 
 const app: Express = express();
 
@@ -24,7 +25,7 @@ app.get('/health', (_, res) => {
 });
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/projects', projectRoutes);
-
+app.use('/api/v1/tasks', taskRoutes);
 
 app.all("*", () => {
   throw new NotFoundException();

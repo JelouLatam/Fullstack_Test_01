@@ -32,6 +32,35 @@ export const projectCollaborators = mysqlTable('project_collaborators', {
   userIdx: index('collaborator_user_idx').on(table.userId),
 }));
 
+export const tasks = mysqlTable('tasks', {
+  id: int('id').primaryKey().autoincrement(),
+  projectId: int('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
+  title: varchar('title', { length: 255 }).notNull(),
+  description: text('description'),
+  status: varchar('status', { length: 50 }).notNull().default('pending'),
+  priority: varchar('priority', { length: 50 }).notNull().default('medium'),
+  assignedTo: int('assigned_to').references(() => users.id, { onDelete: 'set null' }),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().onUpdateNow().notNull(),
+}, (table) => ({
+  projectIdx: index('task_project_idx').on(table.projectId),
+  statusIdx: index('task_status_idx').on(table.status),
+  priorityIdx: index('task_priority_idx').on(table.priority),
+  assignedIdx: index('task_assigned_idx').on(table.assignedTo),
+}));
+
+// Relations
+export const tasksRelations = relations(tasks, ({ one }) => ({
+  project: one(projects, {
+    fields: [tasks.projectId],
+    references: [projects.id],
+  }),
+  assignee: one(users, {
+    fields: [tasks.assignedTo],
+    references: [users.id],
+  }),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   ownedProjects: many(projects),
@@ -44,6 +73,7 @@ export const projectsRelations = relations(projects, ({ one, many }) => ({
     references: [users.id],
   }),
   collaborators: many(projectCollaborators),
+  tasks: many(tasks),
 }));
 
 export const projectCollaboratorsRelations = relations(projectCollaborators, ({ one }) => ({
@@ -63,3 +93,17 @@ export type Project = typeof projects.$inferSelect;
 export type NewProject = typeof projects.$inferInsert;
 export type ProjectCollaborator = typeof projectCollaborators.$inferSelect;
 export type NewProjectCollaborator = typeof projectCollaborators.$inferInsert;
+export type Task = typeof tasks.$inferSelect;
+export type NewTask = typeof tasks.$inferInsert;
+
+export const TaskStatus = {
+  PENDING: 'pending',
+  IN_PROGRESS: 'in_progress',
+  DONE: 'done',
+} as const;
+
+export const TaskPriority = {
+  LOW: 'low',
+  MEDIUM: 'medium',
+  HIGH: 'high',
+} as const;

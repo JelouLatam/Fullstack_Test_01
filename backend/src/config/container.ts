@@ -5,6 +5,7 @@ import { logger } from '@shared/utils/logger';
 // Shared repositories
 import { UserMysqlRepository } from '@shared/repositories/user.repository';
 import { ProjectMysqlRepository } from '@shared/repositories/project.repository';
+import { TaskMysqlRepository } from '@shared/repositories/task.repository';
 
 // Auth
 import { AuthService } from '@features/auth/services/auth.service';
@@ -23,6 +24,14 @@ import { AddCollaboratorController } from '@features/projects/controllers/add-co
 import { RemoveCollaboratorController } from '@features/projects/controllers/remove-collaborator.controller';
 import { GetCollaboratorsController } from '@features/projects/controllers/get-collaborators.controller';
 
+// Tasks
+import { TaskService } from '@features/tasks/services/task.service';
+import { ListTasksController } from '@features/tasks/controllers/list-tasks.controller';
+import { GetTaskController } from '@features/tasks/controllers/get-task.controller';
+import { CreateTaskController } from '@features/tasks/controllers/create-task.controller';
+import { UpdateTaskController } from '@features/tasks/controllers/update-task.controller';
+import { DeleteTaskController } from '@features/tasks/controllers/delete-task.controller';
+
 export const container = createContainer({
   injectionMode: InjectionMode.CLASSIC,
 });
@@ -30,15 +39,16 @@ export const container = createContainer({
 container.register({
   db: asValue(db),
   logger: asValue(logger),
-
+  
   userRepository: asClass(UserMysqlRepository).singleton(),
   projectRepository: asClass(ProjectMysqlRepository).singleton(),
-
+  taskRepository: asClass(TaskMysqlRepository).singleton(),
+  
   authService: asClass(AuthService).scoped(),
   registerController: asClass(RegisterController).scoped(),
   loginController: asClass(LoginController).scoped(),
   getProfileController: asClass(GetProfileController).scoped(),
-
+  
   projectService: asClass(ProjectService).scoped(),
   listProjectsController: asClass(ListProjectsController).scoped(),
   getProjectController: asClass(GetProjectController).scoped(),
@@ -48,6 +58,13 @@ container.register({
   addCollaboratorController: asClass(AddCollaboratorController).scoped(),
   removeCollaboratorController: asClass(RemoveCollaboratorController).scoped(),
   getCollaboratorsController: asClass(GetCollaboratorsController).scoped(),
+  
+  taskService: asClass(TaskService).scoped(),
+  listTasksController: asClass(ListTasksController).scoped(),
+  getTaskController: asClass(GetTaskController).scoped(),
+  createTaskController: asClass(CreateTaskController).scoped(),
+  updateTaskController: asClass(UpdateTaskController).scoped(),
+  deleteTaskController: asClass(DeleteTaskController).scoped(),
 });
 
 export type AppContainer = typeof container;
