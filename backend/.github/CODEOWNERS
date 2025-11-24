@@ -1,0 +1,9 @@
+# Backend Code Owners
+* @your-username
+
+# Backend specific
+/backend/ @backend-team
+
+# CI/CD
+/.github/ @devops-team
+

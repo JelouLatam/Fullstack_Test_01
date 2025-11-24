@@ -196,34 +196,67 @@ Si tienes dudas sobre los requisitos, no dudes en contactarnos.
 
 # 📖 Instrucciones de Ejecución
 
-> **Nota**: Completa esta sección con las instrucciones para ejecutar tu proyecto.
-
 ## Prerrequisitos
-[Tus prerrequisitos]
+
+- Node.js **>= 20** y npm **>= 9**
+- MySQL **8.0** (si ejecutarás sin Docker)
+- Docker Desktop (opcional, recomendado)
+- Git + acceso SSH a tu fork
 
 ## Instalación
 ```bash
-# Tus comandos
+# Clona este repositorio
+git clone git@github.com:lug031/Fullstack_Test_01.git
+cd Fullstack_Test_01
+
+# Instala dependencias
+cd backend && npm install
+cd ../frontend && npm install
 ```
 
 ## Configuración
 ```bash
-# Variables de entorno
+# Backend
+cp backend/.env.example backend/.env
+# Completa DB_HOST, credenciales de MySQL/SMTP, claves JWT, etc.
+
+# Frontend
+cp frontend/.env.example frontend/.env
+# Define VITE_API_URL (ej: http://localhost:3000/api)
 ```
 
 ## Ejecución
 ```bash
-# Backend
-# Frontend
+# Opción 1: Docker (recomendado)
+docker-compose up -d
+# Frontend: http://localhost
+# Backend: http://localhost:3000
+
+# Opción 2: Local sin Docker
+cd backend
+npm run migration:run   # ejecutar la primera vez
+npm run dev
+
+cd ../frontend
+npm run dev -- --host
 ```
 
 ## Tests
 ```bash
-# Comandos de tests
+# Backend (Jest)
+cd backend
+npm test
+npm run test:coverage
+
+# Frontend (Vitest)
+cd ../frontend
+npm test
+npm run test:coverage
 ```
 
 ## API Documentation
-- Swagger: [Tu URL]
+- Swagger: `http://localhost:3000/api-docs`
 
 ## Credenciales de Prueba
-[Si aplica]
+- Registra un usuario desde `/register` o vía API (`POST /api/auth/register`).
+- El flujo de 2FA se envía al correo configurado en `.env`.
