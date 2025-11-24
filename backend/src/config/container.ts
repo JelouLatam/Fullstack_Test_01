@@ -1,7 +1,10 @@
 import { createContainer, asClass, asValue, InjectionMode } from 'awilix';
 import { db } from './db';
 import { logger } from '@shared/utils/logger';
+
+// Shared repositories
 import { UserMysqlRepository } from '@shared/repositories/user.repository';
+import { ProjectMysqlRepository } from '@shared/repositories/project.repository';
 
 // Auth
 import { AuthService } from '@features/auth/services/auth.service';
@@ -9,23 +12,42 @@ import { RegisterController } from '@features/auth/controllers/register.controll
 import { LoginController } from '@features/auth/controllers/login.controller';
 import { GetProfileController } from '@features/auth/controllers/get-profile.controller';
 
+// Projects
+import { ProjectService } from '@features/projects/services/project.service';
+import { ListProjectsController } from '@features/projects/controllers/list-projects.controller';
+import { GetProjectController } from '@features/projects/controllers/get-project.controller';
+import { CreateProjectController } from '@features/projects/controllers/create-project.controller';
+import { UpdateProjectController } from '@features/projects/controllers/update-project.controller';
+import { DeleteProjectController } from '@features/projects/controllers/delete-project.controller';
+import { AddCollaboratorController } from '@features/projects/controllers/add-collaborator.controller';
+import { RemoveCollaboratorController } from '@features/projects/controllers/remove-collaborator.controller';
+import { GetCollaboratorsController } from '@features/projects/controllers/get-collaborators.controller';
+
 export const container = createContainer({
   injectionMode: InjectionMode.CLASSIC,
 });
 
 container.register({
-  // Base
   db: asValue(db),
   logger: asValue(logger),
 
-  // Shared repositories
   userRepository: asClass(UserMysqlRepository).singleton(),
+  projectRepository: asClass(ProjectMysqlRepository).singleton(),
 
-  // Auth module
   authService: asClass(AuthService).scoped(),
   registerController: asClass(RegisterController).scoped(),
   loginController: asClass(LoginController).scoped(),
   getProfileController: asClass(GetProfileController).scoped(),
+
+  projectService: asClass(ProjectService).scoped(),
+  listProjectsController: asClass(ListProjectsController).scoped(),
+  getProjectController: asClass(GetProjectController).scoped(),
+  createProjectController: asClass(CreateProjectController).scoped(),
+  updateProjectController: asClass(UpdateProjectController).scoped(),
+  deleteProjectController: asClass(DeleteProjectController).scoped(),
+  addCollaboratorController: asClass(AddCollaboratorController).scoped(),
+  removeCollaboratorController: asClass(RemoveCollaboratorController).scoped(),
+  getCollaboratorsController: asClass(GetCollaboratorsController).scoped(),
 });
 
 export type AppContainer = typeof container;

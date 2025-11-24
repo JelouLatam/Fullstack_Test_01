@@ -4,8 +4,9 @@ import helmet from 'helmet';
 import { env } from '@config/env';
 import { injectContainer } from '@/shared/middlewares/inyectContainer.middleware';
 import { errorHandler } from '@/shared/middlewares/errorHandler.midlleware';
-import { router } from '@features/auth/routes';
+import { authRoutes } from '@features/auth/routes';
 import { NotFoundException } from '@shared/exceptions';
+import { projectRoutes } from './features/projects/routes';
 
 const app: Express = express();
 
@@ -21,7 +22,9 @@ app.use(injectContainer);
 app.get('/health', (_, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
-app.use('/api/v1/auth', router);
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/projects', projectRoutes);
+
 
 app.all("*", () => {
   throw new NotFoundException();
