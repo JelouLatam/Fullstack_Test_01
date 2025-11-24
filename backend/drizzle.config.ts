@@ -3,7 +3,7 @@ import { defineConfig } from 'drizzle-kit';
 
 export default defineConfig({
   out: './drizzle',
-  schema: './src/db/schema.ts',
+  schema: './src/shared/db/schema.ts',
   driver: 'mysql2',
   dbCredentials: {
     host: process.env.DATABASE_HOST || 'localhost',
