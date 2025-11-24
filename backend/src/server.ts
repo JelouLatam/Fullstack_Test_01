@@ -1,5 +1,5 @@
-import { env } from '@config/env.js';
-import { logger } from '@shared/utils/logger.js';
+import { env } from '@config/env';
+import { logger } from '@shared/utils/logger';
 import { app } from './app';
 
 const server = app.listen(env.PORT, () => {

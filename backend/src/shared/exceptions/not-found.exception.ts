@@ -1,7 +1,7 @@
-import { HttpException } from './http.exception.js';
+import { HttpException } from './http.exception';
 
 export class NotFoundException extends HttpException {
-  constructor(resource: string = 'Resource') {
-    super(404, `${resource} not found`);
+  constructor(message: string = 'Not Found') {
+    super(404, message);
   }
 }

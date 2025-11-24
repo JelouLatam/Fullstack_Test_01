@@ -1,7 +1,7 @@
 import { drizzle } from 'drizzle-orm/mysql2';
 import mysql from 'mysql2/promise';
-import { env } from '@config/env.js';
-import * as schema from '@shared/db/schema.js';
+import { env } from '@config/env';
+import * as schema from '@shared/db/schema';
 
 const connection = await mysql.createConnection({
   host: env.DATABASE_HOST,

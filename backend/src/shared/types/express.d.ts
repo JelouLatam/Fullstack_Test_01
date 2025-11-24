@@ -1,4 +1,4 @@
-import { AppContainer } from '@config/container.js';
+import { AppContainer } from '@config/container';
 
 declare global {
   namespace Express {

@@ -1,4 +1,4 @@
-import { HttpException } from './http.exception.js';
+import { HttpException } from './http.exception';
 
 export interface ValidationError {
   field: string;
