@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   DndContext,
   type DragEndEvent,
@@ -68,8 +68,13 @@ function SortableTask({
   };
 
   return (
-    <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
-      <TaskCard task={task} onEdit={onEdit} onDelete={onDelete} />
+    <div ref={setNodeRef} style={style} {...attributes}>
+      <TaskCard 
+        task={task} 
+        onEdit={onEdit} 
+        onDelete={onDelete} 
+        dragHandleProps={listeners}
+      />
     </div>
   );
 }
@@ -128,9 +133,9 @@ export function KanbanBoard({ tasks, onEdit, onDelete }: KanbanBoardProps) {
   const updateTaskMutation = useUpdateTask(activeTask?.id || 0);
 
   // Sincronizar optimisticTasks con tasks cuando cambien desde el servidor
-  useState(() => {
+  useEffect(() => {
     setOptimisticTasks(tasks);
-  });
+  }, [tasks]);
 
   const handleDragStart = (event: DragStartEvent) => {
     const task = optimisticTasks.find((t) => t.id === event.active.id);

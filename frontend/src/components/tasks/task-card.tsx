@@ -1,4 +1,4 @@
-import { Pencil, Trash2, User } from 'lucide-react'
+import { Pencil, Trash2, User, GripVertical } from 'lucide-react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -6,9 +6,11 @@ import { TaskPriority, type Task } from '@/types/task'
 import { formatDistanceToNow } from 'date-fns'
 
 interface TaskCardProps {
-  task: Task
-  onEdit: (task: Task) => void
-  onDelete: (taskId: number) => void
+  task: Task;
+  onEdit: (task: Task) => void;
+  onDelete: (taskId: number) => void;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  dragHandleProps?: any;
 }
 
 const priorityColors = {
@@ -17,21 +19,41 @@ const priorityColors = {
   [TaskPriority.HIGH]: 'bg-red-100 text-red-800 border-red-200',
 }
 
-export function TaskCard({ task, onEdit, onDelete }: TaskCardProps) {
+export function TaskCard({ task, onEdit, onDelete, dragHandleProps }: TaskCardProps) {
   return (
-    <Card className="cursor-pointer hover:shadow-md transition-shadow">
+    <Card className="hover:shadow-md transition-shadow">
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-medium leading-tight flex-1">{task.title}</h3>
+          <div className="flex items-start gap-2 flex-1">
+            {/* Handle para arrastrar */}
+            <div
+              {...dragHandleProps}
+              className="cursor-grab active:cursor-grabbing mt-1 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <GripVertical className="h-4 w-4" />
+            </div>
+            <h3 className="font-medium leading-tight flex-1">{task.title}</h3>
+          </div>
           <div className="flex gap-1">
-            <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => onEdit(task)}>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7"
+              onClick={(e) => {
+                e.stopPropagation()
+                onEdit(task)
+              }}
+            >
               <Pencil className="h-3 w-3" />
             </Button>
             <Button
               variant="ghost"
               size="icon"
               className="h-7 w-7"
-              onClick={() => onDelete(task.id)}
+              onClick={(e) => {
+                e.stopPropagation()
+                onDelete(task.id)
+              }}
             >
               <Trash2 className="h-3 w-3 text-destructive" />
             </Button>

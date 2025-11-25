@@ -192,7 +192,6 @@ export function ProjectTasksPage() {
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               {deleteTask.isPending ? "Deleting..." : "Delete"}
             </AlertDialogAction>

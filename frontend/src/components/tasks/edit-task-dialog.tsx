@@ -31,7 +31,7 @@ import {
   updateTaskSchema,
   type UpdateTaskFormData,
 } from "@/schemas/task-schemas";
-import type { Task } from "@/types/task";
+import { TaskPriority, TaskStatus, type Task } from "@/types/task";
 
 interface EditTaskDialogProps {
   task: Task | null;
@@ -125,9 +125,9 @@ export function EditTaskDialog({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="pendiente">Pendiente</SelectItem>
-                        <SelectItem value="en progreso">En Progreso</SelectItem>
-                        <SelectItem value="completada">Completada</SelectItem>
+                        <SelectItem value={TaskStatus.PENDING}>Pendiente</SelectItem>
+                        <SelectItem value={TaskStatus.IN_PROGRESS}>En Progreso</SelectItem>
+                        <SelectItem value={TaskStatus.DONE}>Completada</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -148,9 +148,9 @@ export function EditTaskDialog({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="baja">Baja</SelectItem>
-                        <SelectItem value="media">Media</SelectItem>
-                        <SelectItem value="alta">Alta</SelectItem>
+                        <SelectItem value={TaskPriority.LOW}>Baja</SelectItem>
+                        <SelectItem value={TaskPriority.MEDIUM}>Media</SelectItem>
+                        <SelectItem value={TaskPriority.HIGH}>Alta</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
