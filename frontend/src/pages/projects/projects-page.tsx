@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/stores/auth-store";
 import { useProjects } from "@/hooks/use-projects";
 import { CreateProjectDialog } from "@/components/projects/create-project-dialog";
@@ -15,11 +16,12 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ListTodo } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
 export function ProjectsPage() {
   const [page, setPage] = useState(1);
+  const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const { data, isLoading } = useProjects(page, 10);
 
@@ -67,7 +69,10 @@ export function ProjectsPage() {
               const isOwner = project.ownerId === user?.id;
 
               return (
-                <Card key={project.id}>
+                <Card
+                  key={project.id}
+                  className="hover:shadow-lg transition-shadow"
+                >
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div className="flex-1 min-w-0">
@@ -95,7 +100,7 @@ export function ProjectsPage() {
                         {project.description}
                       </p>
                     )}
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground mb-4">
                       <span>
                         Created{" "}
                         {formatDistanceToNow(new Date(project.createdAt), {
@@ -106,7 +111,18 @@ export function ProjectsPage() {
                         <Badge variant="secondary">Collaborator</Badge>
                       )}
                     </div>
-                    <div className="mt-4">
+                    <div className="flex gap-2">
+                      <Button
+                        variant="default"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() =>
+                          navigate(`/projects/${project.id}/tasks`)
+                        }
+                      >
+                        <ListTodo className="mr-2 h-4 w-4" />
+                        View Tasks
+                      </Button>
                       <ManageCollaboratorsDialog
                         projectId={project.id}
                         isOwner={isOwner}

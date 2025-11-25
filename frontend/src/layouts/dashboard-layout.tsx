@@ -1,11 +1,5 @@
 import { Navigate, Outlet, Link, useLocation } from "react-router-dom";
-import {
-  LayoutDashboard,
-  FolderKanban,
-  ListTodo,
-  LogOut,
-  User,
-} from "lucide-react";
+import { LayoutDashboard, FolderKanban, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/stores/auth-store";
 import { useProfile, useLogout } from "@/hooks/use-auth";
@@ -25,7 +19,6 @@ export function DashboardLayout() {
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Projects", href: "/projects", icon: FolderKanban },
-    { name: "Tasks", href: "/tasks", icon: ListTodo },
   ];
 
   return (

@@ -4,6 +4,7 @@ import { DashboardLayout } from "./layouts/dashboard-layout";
 import { LoginPage } from "./pages/auth/login-page";
 import { RegisterPage } from "./pages/auth/register-page";
 import { ProjectsPage } from "./pages/projects/projects-page";
+import { ProjectTasksPage } from "./pages/tasks/project-tasks-page";
 
 export const router = createBrowserRouter([
   {
@@ -37,8 +38,8 @@ export const router = createBrowserRouter([
         element: <ProjectsPage />,
       },
       {
-        path: "tasks",
-        element: <h1>Tasks Page</h1>,
+        path: 'projects/:projectId/tasks',
+        element: <ProjectTasksPage />,
       },
     ],
   },
