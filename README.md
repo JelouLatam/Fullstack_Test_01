@@ -1,229 +1,403 @@
-# Prueba Técnica - Fullstack Developer (Node.js + React)
+# Project Manager - Plataforma de Gestión de Proyectos y Tareas
 
-¡Bienvenido(a) a la prueba técnica para el puesto de **Desarrollador Fullstack**!
+Plataforma colaborativa para gestionar proyectos y tareas desarrollada con Node.js, Express, TypeScript, React y MySQL.
 
-Esta prueba evaluará tus habilidades en el desarrollo de aplicaciones full-stack modernas utilizando **Node.js**, **Express**, **React**, y bases de datos. Tendrás **48 horas** para completar el desafío.
+## 📋 Características
 
----
+- ✅ Autenticación segura con JWT
+- ✅ Gestión completa de proyectos (CRUD)
+- ✅ Sistema de colaboradores en proyectos
+- ✅ Gestión de tareas con estados y prioridades
+- ✅ Filtros y búsqueda avanzada
+- ✅ Dashboard con estadísticas
+- ✅ API REST documentada con Swagger
+- ✅ Interfaz responsive con TailwindCSS
 
-## 📋 Descripción del Proyecto
-
-Desarrollarás una **plataforma de gestión de proyectos y tareas colaborativa** donde los usuarios pueden:
-
-- Registrarse e iniciar sesión de forma segura
-- Crear y gestionar proyectos
-- Asignar tareas a diferentes proyectos
-- Colaborar con otros usuarios en proyectos compartidos
-- Filtrar, buscar y ordenar tareas por diferentes criterios
-- Ver estadísticas básicas de sus proyectos
-
----
-
-## 🛠️ Stack Tecnológico Requerido
+## 🛠️ Stack Tecnológico
 
 ### Backend
-- **Runtime**: Node.js (v18 o superior)
-- **Framework**: Express.js
-- **Lenguaje**: TypeScript
-- **Base de Datos**: MySQL **o** MongoDB (elige una)
-- **Autenticación**: JWT (JSON Web Tokens)
-- **Documentación API**: Swagger/OpenAPI
+- Node.js 18+
+- Express.js
+- TypeScript
+- MySQL 8.0
+- TypeORM
+- JWT
+- Swagger/OpenAPI
 
 ### Frontend
-- **Framework**: React (v18 o superior)
-- **Lenguaje**: TypeScript
-- **Routing**: React Router v6
-- **Estilos**: TailwindCSS (preferencia)
+- React 18
+- TypeScript
+- Vite
+- TailwindCSS
+- React Router v6
+- Zustand
+- Axios
 
-### DevOps (Opcional)
-- **Containerización**: Docker + Docker Compose
+## 📦 Prerrequisitos
 
-**Nota**: Puedes usar cualquier otra librería o herramienta que consideres necesaria. Documenta tus decisiones técnicas en el archivo `TECHNICAL_DECISIONS.md`.
+- Node.js 18 o superior
+- MySQL 8.0 o superior
+- npm o yarn
+- Docker y Docker Compose (opcional)
 
----
+## 🚀 Instalación y Configuración Inicial
 
-## 📦 Funcionalidades Requeridas
+### Opción 1: Desarrollo Local
 
-### 1. Autenticación y Usuarios
+#### Backend
 
-**Backend:**
-- Registro de usuarios con validación
-- Login con generación de JWT
-- Middleware de autenticación para proteger rutas
-- Hash de contraseñas
-- Endpoint para obtener perfil del usuario autenticado
-
-**Frontend:**
-- Formularios de registro y login con validaciones
-- Almacenamiento del token de autenticación
-- Rutas protegidas que requieren autenticación
-- Redirección automática según estado de autenticación
-
----
-
-### 2. Gestión de Proyectos
-
-**Backend:**
-- CRUD completo de proyectos
-- Solo el creador del proyecto puede editarlo o eliminarlo
-- Sistema de colaboradores: añadir usuarios a proyectos
-- Paginación en listado de proyectos
-
-**Frontend:**
-- Lista de proyectos con diseño responsive
-- Crear, editar y eliminar proyectos
-- Búsqueda y filtrado de proyectos
-- Gestión de colaboradores
-
----
-
-### 3. Gestión de Tareas
-
-**Backend:**
-- CRUD completo de tareas
-- Las tareas pertenecen a un proyecto
-- Estados: "pendiente", "en progreso", "completada"
-- Prioridades: "baja", "media", "alta"
-- Asignar tareas a colaboradores del proyecto
-- Filtros por estado, prioridad, proyecto, usuario asignado
-- Ordenamiento flexible
-
-**Frontend:**
-- Visualización de tareas (lista, kanban, o tu propuesta)
-- Crear, editar y eliminar tareas
-- Cambiar estado de tareas
-- Filtros interactivos
-- Asignación de tareas a usuarios
-
----
-
-### 4. Dashboard y Estadísticas
-
-**Backend:**
-- Endpoint con estadísticas del usuario:
-  - Total de proyectos
-  - Total de tareas
-  - Tareas por estado
-  - Otras métricas relevantes
-
-**Frontend:**
-- Dashboard con visualización de estadísticas
-- Resumen de actividad del usuario
-
----
-
-## 📊 Criterios de Evaluación
-
-Tu proyecto será evaluado en base a:
-
-| Criterio | Peso |
-|----------|------|
-| **Funcionalidad** | 30% |
-| **Calidad del Código** | 25% |
-| **Arquitectura y Diseño** | 15% |
-| **Seguridad** | 10% |
-| **UI/UX** | 10% |
-| **Documentación** | 5% |
-| **Testing** | 5% |
-
-### Puntos Extra (hasta +30%)
-- Docker implementation completa (+10%)
-- Tests exhaustivos (+5%)
-- Funcionalidades adicionales (+5%)
-- CI/CD pipeline (+5%)
-- Deploy en producción (+5%)
-
----
-
-## 📝 Instrucciones de Entrega
-
-1. **Fork del repositorio**: Crea un fork de este repositorio
-
-2. **Rama de trabajo**:
-   ```
-   test/tu-nombre-completo
-   ```
-
-3. **Estructura del proyecto**:
-   ```
-   /
-   ├── backend/
-   ├── frontend/
-   ├── TECHNICAL_DECISIONS.md    # Documenta tus decisiones aquí
-   ├── docker-compose.yml         # (opcional)
-   └── README.md                  # Actualiza con instrucciones de ejecución
-   ```
-
-4. **Documentación requerida**:
-   - Actualiza este README con instrucciones de instalación y ejecución
-   - Completa el archivo `TECHNICAL_DECISIONS.md` explicando tus elecciones
-   - Documenta tu API con Swagger
-   - Incluye al menos 5 tests
-
-5. **Pull Request**: Una vez completado, crea un PR hacia el repositorio original
-
----
-
-## ⏱️ Tiempo
-
-Tienes **48 horas** desde que recibes esta prueba. Gestiona tu tiempo según tus prioridades.
-
----
-
-## ❓ Preguntas Frecuentes
-
-**¿Puedo usar librerías adicionales?**
-Sí, documenta tus elecciones en `TECHNICAL_DECISIONS.md`.
-
-**¿Qué base de datos uso?**
-La que prefieras (MySQL o MongoDB). No afecta la evaluación.
-
-**¿Es obligatorio Docker?**
-No, pero suma puntos extra.
-
-**¿Puedo usar librerías de UI?**
-Sí. Recomendamos TailwindCSS para estilos, pero también puedes usar otras librerías de componentes (Material-UI, Ant Design, etc.).
-
----
-
-## 🎉 ¡Buena suerte!
-
-Recuerda: evaluamos no solo que funcione, sino **cómo está construido**. Demuestra tu criterio técnico y mejores prácticas.
-
-Si tienes dudas sobre los requisitos, no dudes en contactarnos.
-
----
-
-# 📖 Instrucciones de Ejecución
-
-> **Nota**: Completa esta sección con las instrucciones para ejecutar tu proyecto.
-
-## Prerrequisitos
-[Tus prerrequisitos]
-
-## Instalación
 ```bash
-# Tus comandos
+cd backend
+npm install
+cp .env.example .env
+# Editar .env con tus credenciales de MySQL
+npm run dev
 ```
 
-## Configuración
+#### Frontend
+
 ```bash
-# Variables de entorno
+cd frontend
+npm install
+npm run dev
 ```
 
-## Ejecución
+#### Crear Datos de Prueba (Opcional pero Recomendado)
+
+Después de iniciar el backend, ejecuta el seed para crear usuarios y datos de prueba:
+
 ```bash
-# Backend
-# Frontend
+cd backend
+npm run seed
 ```
 
-## Tests
+Esto creará usuarios de prueba que puedes usar para iniciar sesión. Ver sección [Credenciales de Prueba](#-credenciales-de-prueba) para más detalles.
+
+### Opción 2: Docker Compose (Recomendado)
+
 ```bash
-# Comandos de tests
+# Desde la raíz del proyecto
+docker-compose up -d
 ```
 
-## API Documentation
-- Swagger: [Tu URL]
+Esto iniciará:
+- MySQL en el puerto 3306
+- Backend en el puerto 3000
+- Frontend en el puerto 80 (http://localhost)
 
-## Credenciales de Prueba
-[Si aplica]
+**Nota**: La primera vez que ejecutes `docker-compose up -d`, puede tardar unos minutos mientras descarga las imágenes y construye los contenedores.
+
+Para ver los logs:
+```bash
+docker-compose logs -f
+```
+
+Para detener los contenedores:
+```bash
+docker-compose down
+```
+
+Para reconstruir después de cambios:
+```bash
+docker-compose build
+docker-compose up -d
+```
+
+#### Crear Datos de Prueba (Opcional pero Recomendado)
+
+Después de que los contenedores estén corriendo, ejecuta el seed para crear usuarios y datos de prueba:
+
+```bash
+docker-compose exec backend npm run seed
+```
+
+Esto creará usuarios de prueba que puedes usar para iniciar sesión. Ver sección [Credenciales de Prueba](#-credenciales-de-prueba) para más detalles.
+
+## ⚙️ Configuración
+
+### Variables de Entorno (Backend)
+
+Crea un archivo `.env` en la carpeta `backend/` basado en `.env.example`:
+
+```bash
+cd backend
+cp .env.example .env
+```
+
+```env
+PORT=3000
+NODE_ENV=development
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=root
+DB_PASSWORD=tu_password
+DB_DATABASE=project_manager_db
+JWT_SECRET=tu-secret-key-super-segura
+JWT_EXPIRES_IN=7d
+FRONTEND_URL=http://localhost:5173
+```
+
+### Variables de Entorno (Frontend)
+
+Crea un archivo `.env` en la carpeta `frontend/`:
+
+```bash
+cd frontend
+cp .env.example .env
+```
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+## 🏃 Ejecución
+
+### Desarrollo
+
+**Backend:**
+```bash
+cd backend
+npm run dev
+```
+
+**Frontend:**
+```bash
+cd frontend
+npm run dev
+```
+
+### Producción
+
+**Backend:**
+```bash
+cd backend
+npm run build
+npm start
+```
+
+**Frontend:**
+```bash
+cd frontend
+npm run build
+npm run preview
+```
+
+## 🧪 Tests
+
+El proyecto incluye tests unitarios para los servicios del backend usando Jest.
+
+### Ejecutar Tests
+
+```bash
+cd backend
+npm test
+```
+
+### Ver Cobertura
+
+```bash
+npm test -- --coverage
+```
+
+### Tests Disponibles
+
+- **AuthService**: Tests de registro y login (4 tests)
+- **ProjectService**: Tests de CRUD y permisos (5 tests)
+- **TaskService**: Tests de creación y actualización (3 tests)
+- **UserService**: Tests de perfil (3 tests)
+- **StatisticsService**: Tests de cálculo de estadísticas (1 test)
+
+**Total: 16 tests** cubriendo la lógica de negocio principal.
+
+## 📚 Documentación API
+
+Una vez iniciado el backend, la documentación Swagger está disponible en:
+- http://localhost:3000/api-docs
+
+## 🗄️ Base de Datos
+
+### Migraciones
+
+Las migraciones se ejecutan automáticamente en desarrollo (`synchronize: true`).
+
+Para producción, usa:
+```bash
+npm run migration:generate -- -n NombreMigracion
+npm run migration:run
+```
+
+### Seeds (Datos de Prueba)
+
+Para crear usuarios, proyectos y tareas de prueba, ejecuta el seed:
+
+```bash
+cd backend
+npm run seed
+```
+
+**⚠️ Importante**: El seed eliminará todos los datos existentes y creará nuevos datos de prueba.
+
+#### Usuarios de Prueba Creados
+
+El seed crea 3 usuarios con la contraseña `password123`:
+
+1. **Usuario Normal 1**:
+   - Email: `john.doe@example.com`
+   - Contraseña: `password123`
+   - Nombre: John Doe
+   - Rol: Usuario
+
+2. **Usuario Normal 2**:
+   - Email: `jane.smith@example.com`
+   - Contraseña: `password123`
+   - Nombre: Jane Smith
+   - Rol: Usuario
+
+3. **Administrador**:
+   - Email: `admin@example.com`
+   - Contraseña: `password123`
+   - Nombre: Admin User
+   - Rol: Administrador
+
+#### Datos Creados
+
+- **3 usuarios** (2 usuarios normales + 1 admin)
+- **Proyectos de ejemplo** con colaboradores
+- **Tareas de ejemplo** con diferentes estados y prioridades
+- **Relaciones de colaboración** entre usuarios y proyectos
+
+**Nota**: Puedes usar cualquiera de estos usuarios para iniciar sesión y probar la aplicación.
+
+## 📖 Documentación Adicional
+
+- **[FEATURES.md](./FEATURES.md)**: Guía completa de todas las funcionalidades del sistema
+- **[TECHNICAL_DECISIONS.md](./TECHNICAL_DECISIONS.md)**: Decisiones técnicas y arquitectónicas
+
+## 📁 Estructura del Proyecto
+
+```
+/
+├── backend/
+│   ├── src/
+│   │   ├── domain/          # Entidades y contratos
+│   │   ├── application/     # Servicios y lógica de negocio
+│   │   ├── infrastructure/  # Repositorios y DB
+│   │   └── presentation/     # Controllers, routes, middlewares
+│   ├── tests/
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── api/             # Cliente HTTP
+│   │   ├── components/      # Componentes reutilizables
+│   │   ├── pages/          # Páginas
+│   │   └── store/          # Estado global
+│   └── package.json
+├── docker-compose.yml
+├── TECHNICAL_DECISIONS.md
+└── README.md
+```
+
+## 🔐 Credenciales de Prueba
+
+### Opción 1: Usar el Seed (Recomendado)
+
+Ejecuta el seed para crear usuarios de prueba automáticamente:
+
+```bash
+cd backend
+npm run seed
+```
+
+Esto creará 3 usuarios (ver sección [Seeds](#seeds-datos-de-prueba) para más detalles).
+
+### Opción 2: Crear Usuario Manualmente
+
+Puedes crear un usuario desde el formulario de registro en la aplicación:
+- Ve a `/register`
+- Completa el formulario
+- Inicia sesión con tus credenciales
+
+### Credenciales del Seed
+
+Si ejecutaste el seed, puedes usar:
+
+- **Usuario**: `john.doe@example.com` / `password123`
+- **Usuario**: `jane.smith@example.com` / `password123`
+- **Admin**: `admin@example.com` / `password123`
+
+## 🐛 Solución de Problemas
+
+### Error de conexión a MySQL
+
+- Verifica que MySQL esté corriendo
+- Revisa las credenciales en `.env`
+- Asegúrate de que la base de datos exista
+
+### Error de CORS
+
+- Verifica que `FRONTEND_URL` en el backend coincida con la URL del frontend
+- Revisa la configuración de CORS en `app.ts`
+
+## 📝 Scripts Disponibles
+
+### Backend
+- `npm run dev` - Desarrollo con nodemon
+- `npm run build` - Compilar TypeScript
+- `npm start` - Ejecutar producción
+- `npm test` - Ejecutar tests
+- `npm run seed` - Ejecutar seeds
+
+### Frontend
+- `npm run dev` - Servidor de desarrollo
+- `npm run build` - Build de producción
+- `npm run preview` - Preview del build
+
+## 🤝 Contribuir
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto es parte de una prueba técnica.
+
+---
+
+**Desarrollo usando Clean Architecture y mejores prácticas enterprise**
+
+---
+
+## 📦 Preparación para GitHub
+
+Antes de subir el proyecto a GitHub, asegúrate de:
+
+1. **Crear archivos `.env` desde los ejemplos**:
+   ```bash
+   cd backend && cp .env.example .env
+   cd ../frontend && cp .env.example .env
+   ```
+
+2. **Verificar que no haya archivos sensibles**:
+   - No debe haber archivos `.env` en el repositorio
+   - No debe haber `node_modules/` en el repositorio
+   - No debe haber `dist/` o `build/` en el repositorio
+
+3. **Ejecutar el seed para datos de prueba**:
+   ```bash
+   cd backend
+   npm run seed
+   ```
+
+4. **Verificar que todo compile**:
+   ```bash
+   # Backend
+   cd backend && npm run build
+   
+   # Frontend
+   cd frontend && npm run build
+   ```
+
+5. **Revisar el checklist**: Ver `PRE_GITHUB_CHECKLIST.md` para una lista completa.
