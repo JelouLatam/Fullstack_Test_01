@@ -1,0 +1,41 @@
+{
+  "folders": [
+    {
+      "name": "📦 Backend",
+      "path": "./backend"
+    },
+    {
+      "name": "🎨 Frontend", 
+      "path": "./frontend"
+    },
+    {
+      "name": "🐳 Docker & Config",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "typescript.preferences.autoImportFileExcludePatterns": [
+      "**/node_modules/**"
+    ],
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+		"source.fixAll.eslint": "explicit"
+	},
+    "files.autoSave": "onFocusChange",
+    "explorer.confirmDelete": false,
+    "git.confirmSync": false,
+    "git.autofetch": true
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-vscode.vscode-typescript-next",
+      "bradlc.vscode-tailwindcss",
+      "ms-azuretools.vscode-docker",
+      "formulahendry.auto-rename-tag",
+      "es7-react-js-snippets",
+      "ms-vscode.vscode-json",
+      "cweijan.vscode-mysql-client2",
+      "rangav.vscode-thunder-client"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+[mysqld]
+# Security settings
+local-infile=0
+skip-symbolic-links=1
+secure-file-priv=/tmp
+default_authentication_plugin=mysql_native_password
+
+# Performance & Security
+max_connections=100
+wait_timeout=300
+interactive_timeout=300
