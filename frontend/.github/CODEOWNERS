@@ -1,0 +1,9 @@
+# Frontend Code Owners
+* @your-username
+
+# Frontend specific
+/frontend/ @frontend-team
+
+# CI/CD
+/.github/ @devops-team
+
