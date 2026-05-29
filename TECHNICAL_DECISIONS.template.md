@@ -1,16 +1,14 @@
 # Decisiones Técnicas
-## [Tu Nombre]
-
-> **Nota**: Este es un archivo opcional pero recomendado. Documentar tus decisiones técnicas demuestra pensamiento crítico y puede sumar puntos extra en la evaluación.
+## Eduardo Ayora
 
 ---
 
 ## 📋 Información General
 
-- **Nombre del Candidato**: [Tu nombre completo]
-- **Fecha de Inicio**: [DD/MM/YYYY]
-- **Fecha de Entrega**: [DD/MM/YYYY]
-- **Tiempo Dedicado**: [Ej: ~20 horas]
+- **Nombre del Candidato**: Eduardo Antonio Ayora Ochoa
+- **Fecha de Inicio**: 13/12/2025
+- **Fecha de Entrega**: 14/12/2025
+- **Tiempo Dedicado**: 18 horas
 
 ---
 
@@ -20,22 +18,16 @@
 
 | Tecnología | Versión | Razón de Elección |
 |------------|---------|-------------------|
-| Node.js | 18.x | [Explica por qué elegiste esta versión] |
-| Express | 4.x | [Razón] |
-| Base de Datos | MySQL/MongoDB | [¿Por qué elegiste esta sobre la otra?] |
-| ORM/ODM | Sequelize/Mongoose | [Razón] |
-| Validación | express-validator/Joi/Zod | [Razón] |
-| Testing | Jest/Mocha | [Razón] |
+| Node.js | 21.x | Esta versión es compatible con vite.js |
+| Base de Datos | MongoDB | Porque era más natural almacenar ciertos datos dentro de los documentos en lugar de utilizar llaves foráneas, como por ejemplo almacenar los colaboradores dentro de los proyectos |
 
 ### Frontend
 
 | Tecnología | Versión | Razón de Elección |
 |------------|---------|-------------------|
-| React | 18.x | [Razón] |
-| Build Tool | Vite/CRA | [¿Por qué elegiste este?] |
-| Estado Global | Context/Redux/Zustand | [Razón] |
-| Estilos | CSS/Tailwind/MUI/etc | [Razón] |
-| Formularios | react-hook-form/Formik | [Razón] |
+| Build Tool | Vite | Por su arranque de desarrollo y recarga en caliente rápida |
+| Estado Global | Context | El estado global de la aplicación es relativamente simple y no requiere una solución avanzada de gestión de estado |
+| Estilos | Tailwind | Permite desarrollar interfaces de forma rápida sin necesidad de escribir CSS personalizado |
 
 ---
 
@@ -46,44 +38,44 @@
 ```
 backend/
 ├── src/
-│   ├── [tu estructura]
-│   └── ...
+│   ├── config        # configuración DB, Swagger
+│   ├── middlewares   # validaciones y guardado en requests
+│   ├── models        # esquemas de Mongoose
+│   ├── controllers   # lógica HTTP de entrada/salida
+│   ├── routes        # definición de rutas y conexión con middlewares
+│   ├── services      # lógica de dominio reutilizable (auth)
+│   └── types         # tipados globales para Express y modelos
 ```
 
 **Razón de esta estructura:**
-[Explica por qué organizaste tu código de esta manera]
+Separé capas por responsabilidad (entrada HTTP, reglas de dominio, persistencia y configuración) para mantener acoplamiento bajo. Los `middlewares` resuelven autenticación, carga de entidades y los `services` encapsulan lógica reutilizable independiente del transporte.
 
 ### Estructura del Frontend
 
 ```
 frontend/
 ├── src/
-│   ├── [tu estructura]
-│   └── ...
+│   ├── api           # clientes fetch centralizados por recurso
+│   ├── auth          # helpers de autenticación y autorización
+│   ├── components    # UI reusable
+│   ├── pages         # vistas por ruta
+│   ├── routes        # configuración de rutas protegidas/públicas
+│   ├── types         # contratos tipados
+│   └── utils         # utilidades puras
 ```
 
 **Razón de esta estructura:**
-[Explica por qué organizaste tu código de esta manera]
+La separación por dominio (api, auth) y por tipo (components, pages) evita dependencias circulares y facilita sustituir el router o el cliente HTTP sin tocar las vistas.
 
 ---
 
 ## 🗄️ Diseño de Base de Datos
 
-### Elección: MySQL / MongoDB
-
-**Razones:**
-- [Razón 1]
-- [Razón 2]
-- [Razón 3]
-
 ### Schema/Modelos
 
-[Describe brevemente tus tablas/colecciones principales]
+Tengo 3 colecciones, User, Project y Task.
 
-**Decisiones importantes:**
-- **Normalización** (si usas MySQL): [Explica cómo normalizaste]
-- **Índices**: [Qué índices agregaste y por qué]
-- **Relaciones**: [Cómo manejaste las relaciones entre entidades]
+Un proyecto tiene un creador (el cuál es un User) y colaboradores (User[]) resulta natural guardarlo de esta manera. La tarea tiene una referencia al proyecto
 
 ---
 
