@@ -1,229 +1,126 @@
-# Prueba Técnica - Fullstack Developer (Node.js + React)
+# Plataforma de Gestión de Proyectos y Tareas
 
-¡Bienvenido(a) a la prueba técnica para el puesto de **Desarrollador Fullstack**!
+Prueba técnica Fullstack (Node.js + React) de **Danna Stefania Urdánigo Ochoa**.
 
-Esta prueba evaluará tus habilidades en el desarrollo de aplicaciones full-stack modernas utilizando **Node.js**, **Express**, **React**, y bases de datos. Tendrás **48 horas** para completar el desafío.
+Plataforma colaborativa de proyectos y tareas, parecida a Trello: registro e inicio de sesión con JWT, proyectos con colaboradores, tareas con estado, prioridad, responsable y fecha límite (vistas de lista, tablero y cronograma) y un dashboard con estadísticas.
 
----
+**Stack:** Node.js + Express + TypeScript + MySQL (backend) · React 18 + TypeScript + React Router v6 + Tailwind (frontend).
 
-## 📋 Descripción del Proyecto
-
-Desarrollarás una **plataforma de gestión de proyectos y tareas colaborativa** donde los usuarios pueden:
-
-- Registrarse e iniciar sesión de forma segura
-- Crear y gestionar proyectos
-- Asignar tareas a diferentes proyectos
-- Colaborar con otros usuarios en proyectos compartidos
-- Filtrar, buscar y ordenar tareas por diferentes criterios
-- Ver estadísticas básicas de sus proyectos
-
----
-
-## 🛠️ Stack Tecnológico Requerido
-
-### Backend
-- **Runtime**: Node.js (v18 o superior)
-- **Framework**: Express.js
-- **Lenguaje**: TypeScript
-- **Base de Datos**: MySQL **o** MongoDB (elige una)
-- **Autenticación**: JWT (JSON Web Tokens)
-- **Documentación API**: Swagger/OpenAPI
-
-### Frontend
-- **Framework**: React (v18 o superior)
-- **Lenguaje**: TypeScript
-- **Routing**: React Router v6
-- **Estilos**: TailwindCSS (preferencia)
-
-### DevOps (Opcional)
-- **Containerización**: Docker + Docker Compose
-
-**Nota**: Puedes usar cualquier otra librería o herramienta que consideres necesaria. Documenta tus decisiones técnicas en el archivo `TECHNICAL_DECISIONS.md`.
-
----
-
-## 📦 Funcionalidades Requeridas
-
-### 1. Autenticación y Usuarios
-
-**Backend:**
-- Registro de usuarios con validación
-- Login con generación de JWT
-- Middleware de autenticación para proteger rutas
-- Hash de contraseñas
-- Endpoint para obtener perfil del usuario autenticado
-
-**Frontend:**
-- Formularios de registro y login con validaciones
-- Almacenamiento del token de autenticación
-- Rutas protegidas que requieren autenticación
-- Redirección automática según estado de autenticación
-
----
-
-### 2. Gestión de Proyectos
-
-**Backend:**
-- CRUD completo de proyectos
-- Solo el creador del proyecto puede editarlo o eliminarlo
-- Sistema de colaboradores: añadir usuarios a proyectos
-- Paginación en listado de proyectos
-
-**Frontend:**
-- Lista de proyectos con diseño responsive
-- Crear, editar y eliminar proyectos
-- Búsqueda y filtrado de proyectos
-- Gestión de colaboradores
-
----
-
-### 3. Gestión de Tareas
-
-**Backend:**
-- CRUD completo de tareas
-- Las tareas pertenecen a un proyecto
-- Estados: "pendiente", "en progreso", "completada"
-- Prioridades: "baja", "media", "alta"
-- Asignar tareas a colaboradores del proyecto
-- Filtros por estado, prioridad, proyecto, usuario asignado
-- Ordenamiento flexible
-
-**Frontend:**
-- Visualización de tareas (lista, kanban, o tu propuesta)
-- Crear, editar y eliminar tareas
-- Cambiar estado de tareas
-- Filtros interactivos
-- Asignación de tareas a usuarios
-
----
-
-### 4. Dashboard y Estadísticas
-
-**Backend:**
-- Endpoint con estadísticas del usuario:
-  - Total de proyectos
-  - Total de tareas
-  - Tareas por estado
-  - Otras métricas relevantes
-
-**Frontend:**
-- Dashboard con visualización de estadísticas
-- Resumen de actividad del usuario
-
----
-
-## 📊 Criterios de Evaluación
-
-Tu proyecto será evaluado en base a:
-
-| Criterio | Peso |
-|----------|------|
-| **Funcionalidad** | 30% |
-| **Calidad del Código** | 25% |
-| **Arquitectura y Diseño** | 15% |
-| **Seguridad** | 10% |
-| **UI/UX** | 10% |
-| **Documentación** | 5% |
-| **Testing** | 5% |
-
-### Puntos Extra (hasta +30%)
-- Docker implementation completa (+10%)
-- Tests exhaustivos (+5%)
-- Funcionalidades adicionales (+5%)
-- CI/CD pipeline (+5%)
-- Deploy en producción (+5%)
-
----
-
-## 📝 Instrucciones de Entrega
-
-1. **Fork del repositorio**: Crea un fork de este repositorio
-
-2. **Rama de trabajo**:
-   ```
-   test/tu-nombre-completo
-   ```
-
-3. **Estructura del proyecto**:
-   ```
-   /
-   ├── backend/
-   ├── frontend/
-   ├── TECHNICAL_DECISIONS.md    # Documenta tus decisiones aquí
-   ├── docker-compose.yml         # (opcional)
-   └── README.md                  # Actualiza con instrucciones de ejecución
-   ```
-
-4. **Documentación requerida**:
-   - Actualiza este README con instrucciones de instalación y ejecución
-   - Completa el archivo `TECHNICAL_DECISIONS.md` explicando tus elecciones
-   - Documenta tu API con Swagger
-   - Incluye al menos 5 tests
-
-5. **Pull Request**: Una vez completado, crea un PR hacia el repositorio original
-
----
-
-## ⏱️ Tiempo
-
-Tienes **48 horas** desde que recibes esta prueba. Gestiona tu tiempo según tus prioridades.
-
----
-
-## ❓ Preguntas Frecuentes
-
-**¿Puedo usar librerías adicionales?**
-Sí, documenta tus elecciones en `TECHNICAL_DECISIONS.md`.
-
-**¿Qué base de datos uso?**
-La que prefieras (MySQL o MongoDB). No afecta la evaluación.
-
-**¿Es obligatorio Docker?**
-No, pero suma puntos extra.
-
-**¿Puedo usar librerías de UI?**
-Sí. Recomendamos TailwindCSS para estilos, pero también puedes usar otras librerías de componentes (Material-UI, Ant Design, etc.).
-
----
-
-## 🎉 ¡Buena suerte!
-
-Recuerda: evaluamos no solo que funcione, sino **cómo está construido**. Demuestra tu criterio técnico y mejores prácticas.
-
-Si tienes dudas sobre los requisitos, no dudes en contactarnos.
+Las decisiones técnicas y los trade-offs están en [`TECHNICAL_DECISIONS.md`](./TECHNICAL_DECISIONS.md).
 
 ---
 
 # 📖 Instrucciones de Ejecución
 
-> **Nota**: Completa esta sección con las instrucciones para ejecutar tu proyecto.
-
 ## Prerrequisitos
-[Tus prerrequisitos]
+
+- **Node.js 20.19 o superior** (probado con Node 22)
+- **Docker** y Docker Compose (para MySQL, o para levantar todo el proyecto con un solo comando)
 
 ## Instalación
+
+**Opción A: todo con Docker (un solo comando)**
+
 ```bash
-# Tus comandos
+docker compose up --build
+```
+
+Con eso se levantan MySQL, el backend (http://localhost:3000) y el frontend (http://localhost:8080). Para cargar datos de ejemplo:
+
+```bash
+docker compose exec backend node dist/seed.js
+```
+
+> MySQL se publica en el puerto **3307** del equipo (no en el 3306) para no chocar con un MySQL local. Entre contenedores sigue usando el 3306.
+
+**Opción B: desarrollo local**
+
+```bash
+# 1. Base de datos (solo MySQL, puerto 3307)
+docker compose up -d db
+
+# 2. Backend
+cd backend
+cp .env.example .env
+npm install
+
+# 3. Frontend
+cd ../frontend
+cp .env.example .env
+npm install
 ```
 
 ## Configuración
+
+`backend/.env` (los valores de `.env.example` ya coinciden con `docker-compose.yml`):
+
 ```bash
-# Variables de entorno
+PORT=3000
+DB_HOST=localhost
+DB_PORT=3307
+DB_NAME=project_management
+DB_USER=app
+DB_PASSWORD=app_password
+JWT_SECRET=<mínimo 16 caracteres; cámbialo en producción>
+JWT_EXPIRES_IN=7d
+CORS_ORIGIN=http://localhost:5173,http://127.0.0.1:5173
+```
+
+`frontend/.env`:
+
+```bash
+VITE_API_URL=http://localhost:3000/api
 ```
 
 ## Ejecución
+
 ```bash
-# Backend
-# Frontend
+# Backend (http://localhost:3000). Las tablas se crean al arrancar.
+cd backend
+npm run dev
+npm run seed        # (opcional) datos de ejemplo
+
+# Frontend (http://localhost:5173)
+cd frontend
+npm run dev
 ```
 
 ## Tests
+
 ```bash
-# Comandos de tests
+cd backend  && npm test               # 43 tests (Jest + Supertest, SQLite en memoria; no requiere MySQL)
+cd backend  && npm run test:coverage  # con cobertura (~97 %)
+cd frontend && npm test               # 14 tests (Vitest + Testing Library)
 ```
 
+El CI de GitHub Actions (`.github/workflows/ci.yml`) corre los tipos, los tests, el build y la construcción de las imágenes Docker.
+
 ## API Documentation
-- Swagger: [Tu URL]
+
+- Swagger: http://localhost:3000/api/docs
+- OpenAPI en JSON: http://localhost:3000/api/docs/openapi.json
+- Para probar endpoints protegidos: `POST /auth/login`, copia el `token` y pulsa **Authorize**.
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| POST | `/api/auth/register` · `/api/auth/login` | Registro e inicio de sesión (devuelven JWT) |
+| GET | `/api/auth/me` | Perfil del usuario autenticado |
+| GET / POST | `/api/projects` | Listar (búsqueda y paginación) / crear proyectos |
+| GET / PATCH / DELETE | `/api/projects/:id` | Detalle / editar / eliminar (solo el dueño edita y elimina) |
+| POST | `/api/projects/:id/members` | Agregar colaborador por email (solo el dueño) |
+| DELETE | `/api/projects/:id/members/:userId` | Quitar colaborador (o salirse uno mismo) |
+| GET / POST | `/api/projects/:id/tasks` | Listar (filtros, orden, paginación) / crear tareas |
+| GET / PATCH / DELETE | `/api/projects/:id/tasks/:taskId` | Detalle / actualizar / eliminar tarea |
+| GET | `/api/projects/dashboard` | Resumen global del usuario |
+| GET | `/api/projects/:id/stats` | Estadísticas de un proyecto |
 
 ## Credenciales de Prueba
-[Si aplica]
+
+Después de cargar los datos de ejemplo (`npm run seed` en `backend/`, o el comando de Docker de arriba):
+
+| Usuario | Email | Contraseña |
+|---------|-------|------------|
+| Demo | `demo@example.com` | `Demo1234` |
+| Ana | `ana@example.com` | `Demo1234` |
+
+Para ver los permisos, se debe entrar con Ana en una ventana de incógnito: es miembro de un proyecto de Demo y no puede editarlo ni eliminarlo.
