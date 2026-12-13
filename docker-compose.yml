@@ -1,0 +1,74 @@
+# Levanta TODO el proyecto: base de datos + API + frontend.
+#
+#   docker compose up --build          (primera vez / tras cambiar código)
+#   docker compose up -d               (en segundo plano)
+#   docker compose down                (apagar; conserva los datos)
+#   docker compose down -v             (apagar y BORRAR los datos)
+#
+# Solo la base de datos (para desarrollo con `npm run dev`):
+#   docker compose up -d db
+#
+# URLs:  frontend http://localhost:8080 · API http://localhost:3000/api · Swagger http://localhost:3000/api/docs
+#
+# Las credenciales de abajo son SOLO para desarrollo local. En un entorno real se
+# inyectan como secretos y JWT_SECRET se cambia por un valor largo y aleatorio.
+services:
+  db:
+    image: mysql:8.0
+    container_name: pm-mysql
+    restart: unless-stopped
+    # MySQL 8 usa por defecto caching_sha2_password, que el driver mysql2 no puede usar sin TLS.
+    # Con mysql_native_password el backend se conecta sin configuración extra.
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: project_management
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app_password
+    ports:
+      # Se publica en 3307 (y no 3306) para no chocar con un MySQL ya instalado en tu computadora.
+      # Dentro de Docker el backend sigue usando db:3306.
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    container_name: pm-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy # espera a que MySQL esté listo antes de arrancar
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: db # nombre del servicio dentro de la red de Docker
+      DB_PORT: 3306
+      DB_NAME: project_management
+      DB_USER: app
+      DB_PASSWORD: app_password
+      JWT_SECRET: ${JWT_SECRET:-secreto-local-de-desarrollo-cambialo-por-uno-largo}
+      JWT_EXPIRES_IN: 7d
+      CORS_ORIGIN: http://localhost:8080,http://127.0.0.1:8080
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:3000/api
+    container_name: pm-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  db_data:

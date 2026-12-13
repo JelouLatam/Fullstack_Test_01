@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Paleta "Atardecer": se redefine "indigo" como rosa/coral para que toda la app (botones, enlaces, foco) cambie de una vez. */
+@theme {
+  --color-indigo-50: #fff1f3;
+  --color-indigo-100: #ffe4e9;
+  --color-indigo-200: #fecdd6;
+  --color-indigo-300: #fda4b4;
+  --color-indigo-400: #fb7185;
+  --color-indigo-500: #f43f5e;
+  --color-indigo-600: #e11d48;
+  --color-indigo-700: #be123c;
+  --color-sunset-bg: #fbf5f0;
+  --color-sunset-line: #f1e6e0;
+  --color-sunset-ink: #2d1b27;
+  --color-sunset-muted: #7c6670;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply bg-sunset-bg text-sunset-ink antialiased;
+}
